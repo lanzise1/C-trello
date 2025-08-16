@@ -1,0 +1,26 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-labelledby="title desc" role="img">
+  <title id="title">c-trello Logo (Icon)</title>
+  <desc id="desc">An open circular C embracing a rounded kanban tile with two columns.</desc>
+  <defs>
+    <linearGradient id="ct-g" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="var(--ct-primary, #2F80ED)"/>
+      <stop offset="1" stop-color="var(--ct-accent, #56CCF2)"/>
+    </linearGradient>
+    <clipPath id="ct-clip">
+      <rect x="0" y="0" width="128" height="128" rx="28"/>
+    </clipPath>
+  </defs>
+
+  <!-- 背景淡雾 -->
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="url(#ct-g)" opacity="0.10"/>
+  
+  <!-- “C” 圆弧 -->
+  <path d="M104 64a40 40 0 1 1-11.7-28.3" fill="none" stroke="url(#ct-g)" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- 看板卡片 -->
+  <g transform="translate(36,36)" clip-path="url(#ct-clip)">
+    <rect x="0" y="0" width="56" height="56" rx="12" fill="white"/>
+    <rect x="10" y="12" width="14" height="32" rx="6" fill="url(#ct-g)"/>
+    <rect x="32" y="12" width="14" height="20" rx="6" fill="url(#ct-g)" opacity="0.75"/>
+  </g>
+</svg>
