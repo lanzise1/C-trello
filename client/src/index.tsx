@@ -1,8 +1,7 @@
 /* @refresh reload */
 import { render } from 'solid-js/web';
-
+import App from './App';
 import './index.css';
-import App from './views/app/App';
 
 const root = document.getElementById('root');
 
@@ -12,4 +11,6 @@ if (import.meta.env.DEV && !(root instanceof HTMLElement)) {
   );
 }
 
-render(() => <App />, root!);
+render(() =>
+  <App />
+  , root!);

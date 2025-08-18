@@ -1,0 +1,31 @@
+# .air.toml
+
+# 项目的根目录，"." 表示当前目录
+root = "."
+# 临时文件目录，存放编译后的二进制文件
+tmp_dir = "tmp"
+
+[build]
+# 使用 powershell 来执行构建命令，并临时修改执行策略
+# 注意：在 toml 字符串中，双引号需要用反斜杠 \" 转义
+cmd = "powershell -ExecutionPolicy Bypass -Command \"go build -o ./tmp/main.exe .\""
+
+# 编译后的二进制文件路径 (在Windows上需要.exe后缀)
+bin = "tmp/main.exe"
+# 监控这些后缀名的文件变化
+include_ext = ["go", "tpl", "tmpl", "html"]
+# 忽略这些目录下的文件变化
+exclude_dir = ["assets", "tmp", "vendor", "frontend/node_modules"]
+# 当文件变化时，延迟多久触发重新编译（毫秒）
+delay = 1000 # 1s
+
+[log]
+# 日志时间格式
+time = true
+
+[color]
+# 给不同部分的输出上色，方便观察
+main = "magenta"
+watcher = "cyan"
+build = "yellow"
+runner = "green"

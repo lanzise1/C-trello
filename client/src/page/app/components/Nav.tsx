@@ -1,8 +1,10 @@
 import { CButton } from '@/components/common';
 import images from '@/utils/images';
+import { useNavigate } from "@solidjs/router";
 import type { Component } from 'solid-js';
 import { For } from "solid-js";
 const Nav: Component = () => {
+    const navigate = useNavigate();
     const lefttNavs = [
         {
             value: 'price',
@@ -14,14 +16,17 @@ const Nav: Component = () => {
         {
             value: 'free-trial',
             label: '免费试用',
-            class: ' bg-blue-500 hover:bg-blue-600 text-white'
+            class: ' bg-blue-500  hover:bg-blue-600 text-white !rounded-full',
+            onClick: () => {
+                navigate('/login');
+            }
         },
-        {
-            value: 'login',
-            label: '登录',
-            class: ' bg-gray-200 hover:bg-gray-300'
+        // {
+        //     value: 'login',
+        //     label: '登录',
+        //     class: ' bg-gray-200 hover:bg-gray-300'
 
-        }
+        // }
     ];
 
     return (
@@ -30,18 +35,18 @@ const Nav: Component = () => {
                 <div class='w-40 h-auto'>
                     <img src={images['logo-ls']} alt="c-trello" class=' w-full h-full object-cover' />
                 </div>
-                <For each={lefttNavs}>
+                {/* <For each={lefttNavs}>
                     {(nav) => (
                         <CButton class={nav.class} >
                             {nav.label}
                         </CButton>
                     )}
-                </For>
+                </For> */}
             </div>
             <div class='text-sm flex gap-8'>
                 <For each={rightNavs}>
                     {(nav) => (
-                        <CButton class={nav.class} >
+                        <CButton onClick={nav.onClick} class={nav.class} >
                             {nav.label}
                         </CButton>
                     )}

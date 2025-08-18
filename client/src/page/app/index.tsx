@@ -1,7 +1,7 @@
 import type { Component } from 'solid-js';
 
 import Nav from './components/Nav';
-const App: Component = () => {
+const AppIndex: Component = () => {
   return (
     <div >
       <Nav />
@@ -9,4 +9,4 @@ const App: Component = () => {
   );
 };
 
-export default App;
+export default AppIndex;
