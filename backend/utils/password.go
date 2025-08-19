@@ -14,7 +14,7 @@ func HashPassword(password string) (string, error) {
 	return string(hash), nil
 }
 
-// CheckPassword 校验密码是否正确
+// CheckPassword 校验密码是否正确第一个是用户输入的,第二个是存储的
 func CheckPassword(password, hashedPassword string) bool {
 	err := bcrypt.CompareHashAndPassword([]byte(hashedPassword), []byte(password))
 	return err == nil

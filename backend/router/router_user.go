@@ -16,6 +16,10 @@ func InitUserRouter(rg *gin.RouterGroup) {
 		userGroup.POST("/register", handler.RegisterUser)
 		// 登录
 		userGroup.POST("/login", handler.LoginUser)
+		// 修改用户信息
+		// userGroup.PUT("/update", handler.UpdateUser)
+		// 忘记密码
+		userGroup.POST("/reset/password", handler.ResetUserPassword)
 
 		// 查询用户列表: GET /users/list/user/1
 		userGroup.GET("/list", handler.ListUsers)

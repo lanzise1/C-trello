@@ -33,13 +33,12 @@ const requestInterceptor = (config: any) => {
 
 // 响应拦截器函数
 const responseInterceptor = (response: any) => {
-  console.log(`output->${response.status}`,response)
   const { data, status } = response;
 
   // 根据后端API的响应格式调整
   if (status === 200) {
     // 假设后端返回格式为 { code: number, data: any, message: string }
-    if (data && typeof data === 'object' && data.code === 0) {
+    if (data && typeof data === 'object' && data.code === 200) {
       return data.data; // 直接返回业务数据
     } else if (data && typeof data === 'object' && data.code !== undefined) {
       // 业务错误处理

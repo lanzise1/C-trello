@@ -44,14 +44,29 @@ func LoginUser(c *gin.Context) {
 		response.Fail(c, http.StatusNotFound, "用户不存在")
 		return
 	}
-
-	if myutils.CheckPassword(user.Password, loginUser.Password) {
+	if myutils.CheckPassword(loginUser.Password, user.Password) {
 		response.Success(c, user, "登录成功")
 		return
 	} else {
 		response.Fail(c, 400, "密码错误")
 	}
 
+}
+
+func ResetUserPassword(c *gin.Context) {
+	var resetUser models.User
+
+	if err := c.ShouldBindJSON(&resetUser); err != nil {
+		response.Fail(c, http.StatusBadRequest, "无效的请求数据")
+		return
+	}
+	resetPassword, _ := myutils.HashPassword(resetUser.Password)
+	user, err := services.ResetUser(resetUser.Email, resetPassword)
+	if err != nil {
+		response.Fail(c, http.StatusInternalServerError, "重置密码失败")
+		return
+	}
+	response.Success(c, user, "重置密码成功")
 }
 
 // ListUsers 处理获取用户列表的请求

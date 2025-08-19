@@ -10,6 +10,7 @@ type FormInputProps = {
     value: string | undefined;
     class?: string;
     children?: JSX.Element;
+    disabled?: boolean; // 新增：禁用状态
     // onInput 事件处理器，这是 Solid 中处理 input 事件的标准方式
     onInput: JSX.InputEventHandler<HTMLInputElement, InputEvent>;
 };
@@ -27,6 +28,7 @@ const CInput: Component<FormInputProps> = (props) => {
             placeholder={props.placeholder}
             value={props.value}
             onInput={props.onInput}
+            disabled={props.disabled} // 使用新的 disabled prop
         />
     );
 };

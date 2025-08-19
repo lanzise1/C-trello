@@ -14,9 +14,19 @@ const Nav: Component = () => {
     ];
     const rightNavs = [
         {
+            value: 'features',
+            label: '计划',
+            class: ' text-gray-800 hover:text-gray-500',
+        },
+          {
+            value: 'help',
+            label: '帮助',
+            class: ' text-gray-800 hover:text-gray-500',
+        },
+        {
             value: 'free-trial',
             label: '免费试用',
-            class: ' bg-blue-500  hover:bg-blue-600 text-white !rounded-full',
+            class: ' bg-gray-600  hover:bg-gray-800 text-white !rounded-full',
             onClick: () => {
                 navigate('/login');
             }
@@ -30,27 +40,29 @@ const Nav: Component = () => {
     ];
 
     return (
-        <div class='flex justify-between items-center border-b border-gray-200 shadow p-4'>
-            <div class=' flex items-center'>
-                <div class='w-40 h-auto'>
-                    <img src={images['logo-ls']} alt="c-trello" class=' w-full h-full object-cover' />
+        <div class=' border-b border-gray-200 shadow p-4'>
+            <div class='flex justify-between items-center px-10'>
+                <div class=' flex items-center'>
+                    <div class='w-40 h-auto'>
+                        <img src={images['logo-ls']} alt="c-trello" class=' w-full h-full object-cover' />
+                    </div>
+                    <For each={lefttNavs}>
+                        {(nav) => (
+                            <CButton class={nav.class} >
+                                {nav.label}
+                            </CButton>
+                        )}
+                    </For>
                 </div>
-                {/* <For each={lefttNavs}>
-                    {(nav) => (
-                        <CButton class={nav.class} >
-                            {nav.label}
-                        </CButton>
-                    )}
-                </For> */}
-            </div>
-            <div class='text-sm flex gap-8'>
-                <For each={rightNavs}>
-                    {(nav) => (
-                        <CButton onClick={nav.onClick} class={nav.class} >
-                            {nav.label}
-                        </CButton>
-                    )}
-                </For>
+                <div class='text-sm flex gap-8'>
+                    <For each={rightNavs}>
+                        {(nav) => (
+                            <CButton onClick={nav.onClick} class={nav.class} >
+                                {nav.label}
+                            </CButton>
+                        )}
+                    </For>
+                </div>
             </div>
         </div>
     );

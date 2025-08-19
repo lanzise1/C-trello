@@ -3,8 +3,8 @@
   <desc id="desc">An open circular C embracing a rounded kanban tile with two columns.</desc>
   <defs>
     <linearGradient id="ct-g" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="var(--ct-primary, #2F80ED)"/>
-      <stop offset="1" stop-color="var(--ct-accent, #56CCF2)"/>
+      <stop offset="0" stop-color="var(--ct-primary, #2D3748)"/>
+      <stop offset="1" stop-color="var(--ct-accent, #F6AD55)"/>
     </linearGradient>
     <clipPath id="ct-clip">
       <rect x="0" y="0" width="128" height="128" rx="28"/>
