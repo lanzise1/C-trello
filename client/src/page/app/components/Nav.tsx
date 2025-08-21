@@ -28,7 +28,7 @@ const Nav: Component = () => {
             label: '免费试用',
             class: ' bg-gray-600  hover:bg-gray-800 text-white !rounded-full',
             onClick: () => {
-                navigate('/login');
+                navigate('/home');
             }
         },
         // {
