@@ -1,14 +1,12 @@
 import type { Component, VoidProps } from 'solid-js';
-import HomeSider from './Sider';
+import RightSider from './RightSider';
 const HomeIndex: Component = (props: VoidProps) => {
   return (
-    <div class='flex' >
-      <div>
-        <HomeSider />
-      </div>
+    <div class='flex   flex-1 w-full h-full' >
       <div class='flex-1'>
-        {props.children}
+        asfkashdj
       </div>
+      <RightSider />
     </div>
   );
 };
